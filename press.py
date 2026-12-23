@@ -70,12 +70,20 @@ def bulletins(src,raw):
     else:
         pattern=r'kx-item-time"[^>]*>([^<]+)</div>\s*<a href="(/kx/[a-zA-Z0-9_-]+)"[^>]*>\s*<div[^>]*>([^<]+)</div></a>\s*<div[^>]*kx-item-description"[^>]*>(.*?)</div>'
     out=[]
-    for stamp,path,title,body in re.findall(pattern,page,re.S)[:100]:
+    # AMZ123 switches from relative ages to UTC clocks. Keep the newest valid
+    # day for each descending timestamp, including the midnight rollover.
+    ceiling=NOW.astimezone(dt.timezone.utc)
+    for stamp,path,title,body in re.findall(pattern,page,re.S)[:350]:
         stamp=stamp.strip()
         offset=re.fullmatch(r'(\d+)\s*(秒|分钟|小时)前',stamp)
         if offset:
             pub=NOW-dt.timedelta(seconds=int(offset[1])*{'秒':1,'分钟':60,'小时':3600}[offset[2]])
         elif stamp=='刚刚':pub=NOW
+        elif src=='AMZ123' and re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d',stamp):
+            hour,minute=map(int,stamp.split(':'))
+            pub=ceiling.replace(hour=hour,minute=minute,second=0,microsecond=0)
+            if pub>ceiling:pub-=dt.timedelta(days=1)
+            if (NOW-pub).total_seconds()>36*3600:break
         elif src=='电商派' and re.match(r'\d+月\d+日',body):
             try:
                 m,d=map(int,re.findall(r'^(\d+)月(\d+)日',body)[0])
@@ -83,6 +91,7 @@ def bulletins(src,raw):
                 if pub>NOW:pub=pub.replace(year=pub.year-1)
             except ValueError:continue
         else:continue
+        ceiling=pub.astimezone(dt.timezone.utc)
         url='https://'+urlsplit(FEEDS[src]).netloc+path
         body=re.sub(r'^(?:AMZ123获悉，|\d+月\d+日消息，)','',clean(body))
         x=candidate(src,clean(title),url,pub,body)
@@ -178,6 +187,11 @@ GLOSS=[('开源','开源意味着开发者能按项目许可查看和使用公�
 def fallback(item):
     title=item['title']
     sentences=[s.strip() for s in re.findall(r'[^。！？]{12,}[。！？]',item['body']) if 24<len(s)<133 and not re.search(r'[@▲｜|]|图源|http|www\.|广告|公众号|加入群|扫码|联系方式|促销|优惠|撰文',s)]
+    if not sentences:
+        # A long bulletin may be a numbered list with no full stop after its lead.
+        lead=re.split(r'具体安排如下|具体如下|主要包括|[；。！？]',item['body'])[0].strip('，： ')
+        if 20<=len(lead)<=109 and not re.search(r'http|www\.|广告|公众号|扫码|促销|优惠|联系方式|[<>@]',lead):
+            sentences=[lead+'。']
     if not sentences:return None
     def score(s):
         matches=sum(item['title'][i:i+2] in s for i in range(len(item['title'])-1))
