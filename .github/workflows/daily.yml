@@ -1,0 +1,57 @@
+name: Xiaocai Daily
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+    - cron: '47 2 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/daily.yml', 'press.py']
+permissions:
+  contents: write
+  pages: write
+concurrency: xiaocai-daily
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Prepare issue
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            echo "CHECK=--check" >> "$GITHUB_ENV"
+          elif grep -q "$(TZ=Asia/Shanghai date +%F)" daily.json; then
+            echo "DONE=1" >> "$GITHUB_ENV"
+          fi
+      - name: Start local editor
+        if: env.DONE != '1'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          docker run -d -p 127.0.0.1:11434:11434 --name editor ollama/ollama
+          for n in {1..20}; do curl -fsS localhost:11434 && break || sleep 2; done
+          docker exec editor ollama pull qwen3:4b
+          echo "MODEL=--ai" >> "$GITHUB_ENV"
+      - name: Select and summarize
+        if: env.DONE != '1'
+        run: python3 press.py $CHECK $MODEL
+      - name: Publish the archive
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- daily.json; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add daily.json
+            git commit -m "小菜日报 $(TZ=Asia/Shanghai date +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          elif curl -fsS --retry 2 "https://78019078.best/daily.json?v=$GITHUB_RUN_ID" | cmp -s daily.json -; then
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
