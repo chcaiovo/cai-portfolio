@@ -225,6 +225,19 @@ h1{font-size:13svh}
 @media(max-width:760px) and (min-height:551px){
 .intro:before{inset:-23% -7vw -16vh;background:linear-gradient(transparent,#07151c88 27%,#07151cdb 59%,#07151c 87%)}
 }
+
+.soundSwitch,.song,.transport button{min-height:44px;min-width:44px;touch-action:manipulation}
+.soundSwitch{position:relative}
+.soundSwitch svg{width:20px;height:20px}
+.soundSwitch.playing{color:var(--accent)}
+.soundSwitch.playing svg{fill:currentColor;width:17px;height:17px}
+.songAction{font-size:12px}
+.song.playing .songAction,.song:not(.playing) .songName{display:none}
+#musicStatus{font-size:14px;color:var(--muted);margin:0 0 12px}
+#musicStatus:empty{display:none}
+@media(max-width:380px){.song.playing .songAction{display:inline}.bar .barTools{gap:0}.menuBtn{padding-left:4px}}
+@media(max-width:350px){.menuBtn{font-size:0;gap:0;width:37px}.bar .brand{font-size:17px}}
+@media(max-height:550px) and (orientation:landscape){.heroFoot{bottom:0}}
 #daily{background-color:#0b1b20;background-image:linear-gradient(#74979a0d 1px,transparent 1px),linear-gradient(90deg,#74979a0d 1px,transparent 1px);background-size:54px 54px;color:#eae7d9;padding-bottom:6vw}
 #daily .wrap{max-width:1460px}
 .pressIntro,.folio,.mast,.motto,.paperEnd,.readFoot,#archiveIssues button,.newsMeta,.slip{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -302,7 +315,7 @@ h1{font-size:13svh}
 <a href="#works" class="skip">跳至作品集</a>
 <header class="bar"><a href="#top" class="brand" aria-label="菜呀菜 首页"><img src="./sprout.svg" alt="">菜呀菜 <small>XIAOCAI</small></a>
 <nav aria-label="主要导航"><a href="#featured">精选</a><a href="#daily">AI日报</a><a href="#works">作品集</a><a href="#ip">IP 设计</a><a href="#film">短片</a><a href="#about">关于我</a></nav>
-<div class="barTools"><a class="dailyShortcut" href="#daily">AI日报</a><button class="icon" data-do="search" aria-label="搜索作品"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><button class="icon desktop" data-do="prefs" aria-label="外观设置"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+<div class="barTools"><a class="dailyShortcut" href="#daily">AI日报</a><button class="icon soundSwitch" data-do="audio" aria-label="播放音乐" title="播放音乐"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-music2 lucide-music-2" aria-hidden="true"><circle cx="8" cy="18" r="4"></circle><path d="M12 18V2l7 4"></path></svg></button><button class="icon" data-do="search" aria-label="搜索作品"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg></button><button class="icon desktop" data-do="prefs" aria-label="外观设置"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
 <button class="menuBtn" data-do="menu" aria-label="打开菜单">MENU <b></b></button></div></header>
 <main id="top">
 <div class="stage" id="stage"><div class="sticky">
@@ -315,7 +328,7 @@ h1{font-size:13svh}
 <div class="buttons"><a class="pill filled" href="#works">浏览作品集 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a class="pill" href="#about">联系我 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
 </div>
 <div class="heroFoot"><a href="#featured" class="scrollTip"><b><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></b>向下滑动，进入星海</a>
-<button class="song" data-do="audio" aria-label="播放音乐"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span class="songName">晚风与星光</span></button>
+<button class="song" data-do="audio" aria-label="播放音乐"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span class="songName">晚风与星光</span><span class="songAction">播放音乐</span></button>
 </div>
 <div class="portal"><img src="./whale.webp" alt="" id="vista"><div class="shade"></div></div>
 <section class="highlight" aria-label="精选作品" inert>
@@ -368,7 +381,8 @@ h1{font-size:13svh}
 </dialog>
 <dialog class="popup" id="search" aria-label="搜索作品"><div class="dialogTop"><h3>搜索作品</h3><button class="round" data-do="close" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><form id="find"><input type="search" placeholder="搜索作品、类别或关键词" aria-label="输入关键词" maxlength="64" autocomplete="off"><button class="round" aria-label="提交搜索"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></form><div class="matches"></div></dialog>
 <dialog class="popup" id="prefs" aria-label="外观设置"><div class="dialogTop"><h3>外观设置</h3><button class="round" data-do="close" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div class="options"><button id="brightness"></button><button id="motion"></button><div class="colors"></div></div></dialog>
-<dialog class="popup" id="player" aria-label="音乐播放器"><div class="dialogTop"><h3 class="songName">晚风与星光</h3><button class="round" data-do="close" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><audio preload="none" src="./track0.mp3"></audio><input aria-label="播放进度" type="range" min="0" max="1000" value="0"><div class="transport"><button class="round" data-do="track" aria-label="上一首"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-back" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"></path><path d="M3 20V4"></path></svg></button><button class="round" data-do="toggle" aria-label="播放"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><button class="round" data-do="track" aria-label="下一首"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-forward" aria-hidden="true"><path d="M21 4v16"></path><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"></path></svg></button></div></dialog>
+<audio id="bgMusic" preload="metadata" playsinline src="./track0.mp3"></audio>
+<dialog class="popup" id="player" aria-label="音乐播放器"><div class="dialogTop"><h3 class="songName">晚风与星光</h3><button class="round" data-do="close" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><p id="musicStatus" role="status"></p><input aria-label="播放进度" type="range" min="0" max="1000" value="0"><div class="transport"><button class="round" data-do="track" aria-label="上一首"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-back" aria-hidden="true"><path d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"></path><path d="M3 20V4"></path></svg></button><button class="round" data-do="toggle" aria-label="播放"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><button class="round" data-do="track" aria-label="下一首"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-skip-forward" aria-hidden="true"><path d="M21 4v16"></path><path d="M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"></path></svg></button></div></dialog>
 <dialog id="viewer" aria-label="查看作品"><div class="dialogTop"><span class="kicker" id="which"></span><div class="tools"><button class="icon" id="zoom" aria-label="放大作品"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-expand" aria-hidden="true"><path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path></svg></button><button class="icon" data-do="share" aria-label="复制作品链接"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share2 lucide-share-2" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg></button><button class="icon" id="like" aria-label="收藏作品"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"></path></svg></button><button class="round" data-do="close" aria-label="关闭"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div>
 <div class="art"></div><div class="info"><div><h3></h3><p></p></div><div class="pair"><button class="round" data-do="prev" aria-label="上一件"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button class="round" data-do="next" aria-label="下一件"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div></div><div class="notice" role="status"></div></dialog>
 <div class="notice" role="status"></div>
@@ -465,7 +479,7 @@ function toggleLike(id){
  $('#like').setAttribute('aria-pressed',likes.has(id));
 }
 $('#cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.like)toggleLike(b.dataset.like);else view(byId(b.dataset.id),filtered)};
-const viewer=$('#viewer'),art=$('.art'),audio=$('audio'),input=$('#find input');
+const viewer=$('#viewer'),art=$('.art'),audio=$('#bgMusic'),input=$('#find input');
 let current,deck=[],resume=false,track=0;
 function openPanel(id){
  const d=$('#'+id);all('dialog[open]').forEach(other=>{if(other!==d)other.close()});
@@ -473,6 +487,7 @@ function openPanel(id){
  if(id==='search'){input.value=query;input.focus();matches()}
 }
 function view(w,items,play=false){
+ if(resume&&w&&w!==film){resume=false;startMusic()}
  if(!w)return;
  current=w;deck=items;openPanel('viewer');
  $('#which').textContent=pad(deck.indexOf(w)+1)+' / '+pad(deck.length)+'　'+tag(w);
@@ -481,9 +496,9 @@ function view(w,items,play=false){
  all('.info .pair button').forEach(b=>b.disabled=deck.length===1);
  art.classList.remove('zoomed');$('#zoom').setAttribute('aria-pressed','false');
  art.innerHTML=w===film?'<video playsinline controls preload="metadata" poster="./ridge-poster.webp" src="./ridge.mp4"></video>':'<img src="'+w.media[0]+'" alt="'+esc(w.title)+'">';
- if(w===film){const video=$('.art video');video.onplay=()=>{if(!audio.paused){resume=true;audio.pause()}};if(play)video.play().catch(()=>{})}
+ if(w===film){const video=$('.art video');video.onplay=()=>{if(!audio.paused||awaitGesture){resume=true;stopMusic()}};if(play)video.play().catch(()=>{})}
 }
-viewer.addEventListener('close',()=>{art.replaceChildren();if(resume){audio.play().catch(()=>{});resume=false}if(location.hash.startsWith('#work='))history.replaceState(null,'','#works')});
+viewer.addEventListener('close',()=>{art.replaceChildren();if(resume){resume=false;startMusic()}if(location.hash.startsWith('#work='))history.replaceState(null,'','#works')});
 function flip(n){if(deck.length>1)view(deck[(deck.indexOf(current)+deck.length+n)%deck.length],deck)}
 function zoom(){if(current===film)return;const on=art.classList.toggle('zoomed');$('#zoom').setAttribute('aria-pressed',on);$('#zoom').setAttribute('aria-label',on?'还原作品':'放大作品');art.scrollLeft=(art.scrollWidth-art.clientWidth)/2;art.scrollTop=(art.scrollHeight-art.clientHeight)/2}
 $('#zoom').onclick=zoom;art.onclick=e=>{if(e.target.tagName==='IMG')zoom()};
@@ -508,15 +523,57 @@ function route(first=false){
 }
 function notice(msg){const n=viewer.open?$('#viewer .notice'):$('body>.notice');n.textContent=msg;clearTimeout(n.timer);n.timer=setTimeout(()=>n.textContent='',2100)}
 async function copy(s){try{await navigator.clipboard.writeText(s);notice('已复制')}catch{prompt('请复制以下内容',s)}}
-function toggle(){if(audio.paused)audio.play().catch(()=>notice('音乐暂时无法播放'));else audio.pause()}
-function nextSong(){track=1-track;audio.src='./track'+track+'.mp3';all('.songName').forEach(n=>n.textContent=track?'橘色日落':'晚风与星光');toggle()}
+let awaitGesture=true,playRequest=0;
+const musicStatus=$('#musicStatus'),soundSwitch=$('.soundSwitch'),progress=$('#player input');
 function player(){
- const label=audio.paused?'播放':'暂停';$('.song').classList.toggle('playing',!audio.paused);$('.song').setAttribute('aria-label',label+'音乐');
- const b=$('[data-do=toggle]');b.innerHTML=audio.paused?ico.Play:ico.Pause;b.setAttribute('aria-label',label);
+ const on=!audio.paused&&!audio.ended&&!audio.error;
+ const label=on?'暂停':'播放';
+ for(const b of all('[data-do=audio]')){
+  b.classList.toggle('playing',on);b.setAttribute('aria-label',label+'音乐');b.title=label+'音乐';
+ }
+ soundSwitch.innerHTML=on?ico.Pause:ico.Music2;
+ $('.songAction').textContent=label+'音乐';
+ const b=$('[data-do=toggle]');b.innerHTML=on?ico.Pause:ico.Play;b.setAttribute('aria-label',label);
 }
-audio.volume=.4;audio.onplay=audio.onpause=player;audio.onended=nextSong;
-audio.ontimeupdate=()=>$('#player input').value=audio.duration?1000*audio.currentTime/audio.duration:0;
-$('#player input').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/1000};
+function stopMusic(){
+ ++playRequest;awaitGesture=false;audio.pause();musicStatus.textContent='';player();
+}
+async function startMusic(manual=false){
+ const id=++playRequest;
+ musicStatus.textContent='';
+ try{
+  if(audio.error)audio.load();
+  // Keep play() synchronous with the originating tap on mobile WebKit.
+  await audio.play();
+  if(id===playRequest){awaitGesture=false;player()}
+ }catch(e){
+  if(id!==playRequest)return;
+  const blocked=e.name==='NotAllowedError';
+  awaitGesture=blocked;
+  musicStatus.textContent=blocked?'轻点播放键，开启音乐':'音乐加载失败，请点播放重试或切换下一首';
+  if(manual&&!$('#player').open)notice(musicStatus.textContent);
+  player();
+ }
+}
+function toggle(){if(audio.paused||audio.ended||audio.error)startMusic(true);else stopMusic()}
+function nextSong(){
+ track=1-track;progress.value=0;
+ all('.songName').forEach(n=>n.textContent=track?'橘色日落':'晚风与星光');
+ audio.src='./track'+track+'.mp3';startMusic(true);
+}
+try{audio.volume=.4}catch{}
+audio.onplaying=()=>{awaitGesture=false;musicStatus.textContent='';player()};
+audio.onpause=player;audio.onended=nextSong;
+audio.ontimeupdate=()=>progress.value=audio.duration?1000*audio.currentTime/audio.duration:0;
+progress.oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/1000};
+function gestureStart(e){
+ if(!awaitGesture||!e.isTrusted||!audio.paused||resume)return;
+ if(e.type==='keydown'&&(e.repeat||!['Enter',' '].includes(e.key)))return;
+ if(e.target.closest('[data-do=audio],[data-do=player],#player,.movie,[data-do=playfilm],video'))return;
+ if(viewer.open&&current===film)return;
+ startMusic();
+}
+for(const name of ['touchend','click','keydown'])document.addEventListener(name,gestureStart,{capture:true,passive:true});
 const actions={audio:toggle,toggle,track:nextSong,playfilm:()=>view(film,works,true),prev:()=>flip(-1),next:()=>flip(1),share:()=>copy(location.href.split('#')[0]+'#work='+current.id),copy:()=>copy(data.email)};
 document.addEventListener('click',e=>{
  const link=e.target.closest('a[href^="#"]');if(link){e.preventDefault();if(location.hash!==link.hash)history.pushState(null,'',link.hash);route();return}
@@ -524,6 +581,8 @@ document.addEventListener('click',e=>{
  if(e.target.tagName==='DIALOG'){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)e.target.close()}
 });
 addEventListener('hashchange',()=>route(true));render();draw();if(location.hash)route(true);
+
+if(viewer.open&&current===film)awaitGesture=true;else startMusic();
 
 const seed=[
   {
