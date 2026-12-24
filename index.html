@@ -328,9 +328,15 @@ h1{font-size:13svh}
 @keyframes lampPulse{0%{transform:scale(.92);opacity:.8}70%,100%{transform:scale(1.55);opacity:0}}
 .arcadePlay:hover{transform:scale(1.08);background:#fff6e4;box-shadow:0 0 0 15px color-mix(in srgb,var(--accent) 15%,transparent),0 18px 42px #000000b3}
 .arcadeInfo h3{font-size:clamp(32px,3.3vw,60px);font-weight:900;letter-spacing:-.03em;line-height:1.1;margin:16px 0 0;width:fit-content;transform:skewX(-7deg)}
+.arcadeInfo h3 a{display:inline-flex;align-items:baseline;gap:0;color:inherit}
+.arcadeInfo h3 a:hover i{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.1em}
 .arcadeInfo h3 i{color:var(--accent);font-size:.6em;margin-left:8px;letter-spacing:-.04em}
 .arcadeInfo p{font-size:17px;line-height:1.95;color:var(--muted);margin:18px 0 26px;max-width:34em}
-.arcadeBtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.arcadeBtns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.arcadeAlt{font-size:13.5px;letter-spacing:.04em;color:var(--muted);margin-bottom:22px}
+.arcadeAlt a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);border-bottom:1px solid var(--thin);padding-bottom:2px;transition:color .2s,border-color .2s}
+.arcadeAlt a:hover{color:var(--accent);border-color:var(--accent)}
+.arcadeAlt svg{width:14px;height:14px}
 .arcadeMeta{list-style:none;margin:0;padding:0;border-top:1px solid var(--thin)}
 .arcadeMeta li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--thin);font-size:14px;color:var(--muted)}
 .arcadeMeta b{color:var(--paper);font-weight:600;white-space:nowrap}
@@ -348,7 +354,7 @@ h1{font-size:13svh}
 .gameStage{position:relative;flex:1;min-height:0;background:#06121a}
 .gameStage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#06121a}
 @media(max-width:1050px){.arcade{grid-template-columns:1fr 1fr;gap:3vw}.arcadeInfo p{font-size:15px}}
-@media(max-width:760px){.arcade{grid-template-columns:1fr;gap:26px}.playTag{display:none}.arcadeShot{border-radius:12px}.arcadeInfo h3{margin-top:12px}.arcadeInfo p{font-size:15px;margin:12px 0 20px}.arcadeBtns{margin-bottom:18px}.arcadeMeta li{font-size:13px}.gameBar{padding:6px 12px;gap:8px}.gameBar .round{width:38px;height:38px}.gameBar .kicker{letter-spacing:.08em;font-size:11px;gap:8px}.gameBar .kicker em{display:none}}
+@media(max-width:760px){.arcade{grid-template-columns:1fr;gap:26px}.playTag{display:none}.arcadeShot{border-radius:12px}.arcadeInfo h3{margin-top:12px}.arcadeInfo p{font-size:15px;margin:12px 0 20px}.arcadeBtns{margin-bottom:10px}.arcadeAlt{margin-bottom:16px;font-size:12.5px}.arcadeMeta li{font-size:13px}.gameBar{padding:6px 12px;gap:8px}.gameBar .round{width:38px;height:38px}.gameBar .kicker{letter-spacing:.08em;font-size:11px;gap:8px}.gameBar .kicker em{display:none}}
 </style></head>
 <body>
 <a href="#works" class="skip">跳至作品集</a>
@@ -407,10 +413,11 @@ h1{font-size:13svh}
 <div class="sectionhead"><div><div class="kicker"><strong>03</strong> / PLAYABLE</div><h2>可玩 <i>Play</i></h2></div><span class="playTag">点击即玩 · 无需下载 · 手机电脑都能玩</span></div>
 <div class="arcade">
 <div class="arcadeShot"><img loading="lazy" src="./play-lantern.webp" alt="《守灯 Lantern Keeper》游戏画面：夜色里一盏灯笼亮起，星光沿着光圈滑落"><span class="arcadeBadge"><b>✦</b> WEB AUDIO 实时合成</span><button class="arcadePlay" data-do="playgame" aria-label="开始游戏：守灯 Lantern Keeper"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button></div>
-<div class="arcadeInfo"><div class="kicker">LANTERN KEEPER <em></em> 三更谱面</div><h3>守灯 <i>Lantern Keeper</i></h3>
+<div class="arcadeInfo"><div class="kicker">LANTERN KEEPER <em></em> 三更谱面</div><h3><a href="./games/lantern-keeper/detail/" title="守灯 · 作品详情：怎么玩、怎么做出来的">守灯 <i>Lantern Keeper</i></a></h3>
 <p>夜色落下来，星光都往灯火里坠。在星光碰到灯晕的那一瞬接住它：微光轻点、流火按住、星雨连点三下，三更守完，结算这一夜的评级。</p>
-<div class="arcadeBtns"><button class="pill filled" data-do="playgame">开始守夜 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><a class="pill" href="./games/lantern-keeper/" target="_blank" rel="noopener">新窗口打开 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
-<ul class="arcadeMeta"><li><b>玩法</b><span>左 · 中 · 右 三路节奏，鼠标、触屏、空格键都能玩</span></li><li><b>音符</b><span>微光轻点 · 流火按住 · 星雨连点三下</span></li><li><b>配乐</b><span>Web Audio 实时合成的五声音阶，建议开启声音</span></li><li><b>记录</b><span>最佳成绩存在浏览器本地，S / A / B / C 评级</span></li></ul>
+<div class="arcadeBtns"><button class="pill filled" data-do="playgame">开始守夜 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><a class="pill" href="./games/lantern-keeper/detail/">作品详情 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+<div class="arcadeAlt"><a href="./games/lantern-keeper/" target="_blank" rel="noopener">或在新窗口单独打开游戏 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
+<ul class="arcadeMeta"><li><b>玩法</b><span>鼠标、触屏、空格键都能玩；按住接流火，多指同按也行</span></li><li><b>音符</b><span>微光轻点 · 流火按住 · 星雨连点三下</span></li><li><b>配乐</b><span>Web Audio 实时合成的五声音阶，建议开启声音</span></li><li><b>记录</b><span>最佳成绩存在浏览器本地，S / A / B / C 评级</span></li></ul>
 </div></div>
 </section>
 <section class="wrap section" id="film">

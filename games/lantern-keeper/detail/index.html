@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>守灯 Lantern Keeper · 作品详情｜菜呀菜 · 小菜的作品集</title>
+<meta name="description" content="《守灯 Lantern Keeper》是小菜做的一款点击即玩的网页节奏小游戏：微光轻点、流火按住、星雨连点三下，替一盏灯笼守完三更，共 79 颗星。附玩法说明与制作手记 Making of。">
+<link rel="canonical" href="https://78019078.best/games/lantern-keeper/detail/">
+<meta property="og:type" content="article"><meta property="og:title" content="守灯 Lantern Keeper · 作品详情">
+<meta property="og:description" content="夜色里替一盏灯笼守夜：三种星光、三更谱面、四档评级。单文件 56 KB，点击即玩，不用下载。">
+<meta property="og:image" content="https://78019078.best/play-lantern.webp">
+<meta name="theme-color" content="#07161d">
+<link rel="icon" href="../../../sprout.svg" type="image/svg+xml">
+<style>@font-face{font-family:nun;src:url(../../../nunito.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--ground:#0c191f;--paper:#f7f1df;--muted:#acb5b5;--thin:#ffffff29;--accent:#ff643f;--gold:#ffd08a;--g:clamp(20px,5vw,80px);--top:72px;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--serif:Georgia,"Times New Roman",serif;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--paper);font-family:nun,Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(1100px 620px at 82% -8%,#ff643f1f,transparent 62%),radial-gradient(900px 640px at 4% 2%,#16384a8c,transparent 66%),var(--ground);background-repeat:no-repeat}
+a,button{color:inherit;font:inherit}
+a{text-decoration:none}
+button{background:transparent;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+img{display:block}::selection{background:#ff6942;color:#121617}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+body:has(dialog[open]){overflow:hidden}
+.wrap{width:min(100% - var(--g)*2,1120px);margin-inline:auto}
+
+/* 顶栏 */
+.bar{position:fixed;inset:0 0 auto;z-index:20;height:var(--top);padding:0 var(--g);display:flex;align-items:center;justify-content:space-between;gap:16px;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+.bar.docked{background:color-mix(in srgb,var(--ground) 90%,transparent);backdrop-filter:blur(16px);border-bottom-color:var(--thin)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:21px;font-weight:900;letter-spacing:.035em;transform:skew(-6deg);white-space:nowrap}
+.brand img{width:28px;height:28px;transition:transform .55s}.brand:hover img{transform:rotate(90deg)}
+.brand small{font:500 11px/1 var(--mono);letter-spacing:.15em;opacity:.72;transform:skew(6deg);margin-left:3px}
+.bar nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);font-size:14px;letter-spacing:.09em;color:var(--muted)}
+.bar nav a:hover{color:var(--accent)}
+.barTools{display:flex;align-items:center;gap:10px}
+
+/* 按钮 */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;border:1px solid var(--thin);border-radius:50px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:.06em;background:transparent;transition:color .2s,background-color .25s,border-color .2s,transform .25s}
+.pill svg{width:17px;height:17px;flex:none}
+.pill:hover{background:var(--paper);color:var(--ground);border-color:var(--paper)}
+.pill.filled{background:var(--accent);color:#101517;border-color:var(--accent)}
+.pill.filled:hover{background:#fff6e4;border-color:#fff6e4;transform:translateY(-2px)}
+.pill.big{height:54px;padding:0 28px;font-size:15.5px;gap:12px}
+.pill.big svg{width:18px;height:18px}
+
+/* 首屏 */
+.hero{padding:calc(var(--top) + clamp(28px,5.6vh,68px)) 0 clamp(22px,3.4vw,44px);position:relative}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:500 12px/1.4 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.crumbs a:hover{color:var(--accent)}
+.crumbs i{font-style:normal;opacity:.45}
+.crumbs b{color:var(--paper);font-weight:500}
+.titleRow{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px clamp(12px,2vw,34px);margin-top:clamp(20px,4vw,42px)}
+.titleRow h1{font-size:clamp(88px,15vw,204px);font-weight:900;letter-spacing:-.06em;line-height:.86;transform:skewX(-7deg);width:fit-content;padding-right:.06em;background:linear-gradient(104deg,#fff3d6 6%,#ffcb85 42%,#ff8a55 72%,#ff643f 96%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 46px #ff643f3d)}
+.titleRow .en{font:italic 400 clamp(26px,3.7vw,60px)/1 var(--serif);letter-spacing:-.02em;color:var(--accent);padding-bottom:clamp(6px,1.4vw,24px)}
+.lede{margin-top:clamp(20px,3vw,34px);max-width:35em;font-size:clamp(16.5px,1.55vw,20px);line-height:1.95;color:#dcd7c7}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;padding:0;margin-top:24px}
+.tags li{font:500 11.5px/1 var(--mono);letter-spacing:.13em;color:var(--muted);border:1px solid var(--thin);border-radius:50px;padding:9px 13px;white-space:nowrap}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cover{position:relative;display:block;width:100%;margin-top:clamp(28px,4vw,48px);border:1px solid var(--thin);border-radius:22px;overflow:hidden;background:#08161d;text-align:left;box-shadow:0 46px 96px -34px #000d,inset 0 0 0 1px #ffffff0a;isolation:isolate}
+.cover img{width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#04101ad9 0%,#04101a40 26%,transparent 52%);pointer-events:none;z-index:1}
+.cover:hover img{transform:scale(1.025)}
+.coverBadge{position:absolute;left:clamp(14px,2vw,24px);top:clamp(14px,2vw,24px);z-index:2;display:inline-flex;align-items:center;gap:9px;font:500 11.5px/1 var(--mono);letter-spacing:.12em;color:#f7f1df;background:#07161dd9;border:1px solid #ffffff2e;border-radius:50px;padding:11px 15px;backdrop-filter:blur(6px)}
+.coverBadge b{color:var(--accent);font-weight:700}
+.coverPlay{position:absolute;right:clamp(16px,2.4vw,30px);bottom:clamp(16px,2.4vw,30px);z-index:2;display:inline-flex;align-items:center;justify-content:center;width:clamp(66px,6.4vw,92px);height:clamp(66px,6.4vw,92px);border-radius:50%;background:var(--accent);color:#101517;box-shadow:0 10px 30px #0007;animation:ping 2.6s ease-out infinite;transition:transform .3s,background-color .25s}
+.coverPlay svg{width:36%;height:36%;margin-left:4%}
+.cover:hover .coverPlay{transform:scale(1.08);background:#fff6e4}
+@keyframes ping{0%{box-shadow:0 10px 30px #0007,0 0 0 0 #ff643f70}70%,100%{box-shadow:0 10px 30px #0007,0 0 0 28px #ff643f00}}
+.coverFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin-top:18px}
+.coverFoot p{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;color:var(--muted);font-size:14px;line-height:1.7}
+.coverFoot b{color:var(--paper);font-weight:700;font-size:15px;letter-spacing:.04em}
+
+/* 区块标题 */
+.sec{padding:clamp(52px,7.4vw,108px) 0;scroll-margin-top:calc(var(--top) + 6px)}
+.sec+.sec{border-top:1px solid var(--thin)}
+.kicker{display:flex;align-items:center;gap:14px;font:500 12.5px/1.4 var(--mono);letter-spacing:.16em;color:var(--muted)}
+.kicker strong{color:var(--accent);font-weight:700}
+.kicker i{display:block;width:46px;height:1px;background:currentColor;opacity:.5}
+.sec h2{margin-top:14px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .2em;width:fit-content;font-size:clamp(42px,6.2vw,86px);font-weight:900;letter-spacing:-.05em;line-height:1.04;transform:skewX(-7deg)}
+.sec h2 i{font:italic 400 .52em/1 var(--serif);color:var(--accent);letter-spacing:-.03em}
+
+/* 怎么玩 */
+.steps,.making{list-style:none;padding:0;margin-top:clamp(28px,4.2vw,50px)}
+.steps li,.making li{display:grid;grid-template-columns:clamp(58px,7vw,104px) 1fr;gap:clamp(6px,2vw,28px);padding:clamp(19px,2.4vw,28px) 0;border-top:1px solid var(--thin);align-items:start}
+.steps li:last-child,.making li:last-child{border-bottom:1px solid var(--thin)}
+.num{font:italic 400 clamp(30px,3.8vw,54px)/1 var(--serif);color:var(--accent);letter-spacing:-.03em;padding-top:2px}
+.steps h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:clamp(17.5px,1.85vw,23px);font-weight:800;line-height:1.45;letter-spacing:.01em}
+.steps h3 span{font:600 11px/1 var(--mono);letter-spacing:.12em;color:var(--muted);border:1px solid var(--thin);border-radius:50px;padding:6px 10px;white-space:nowrap}
+.steps p{margin-top:9px;max-width:44em;color:var(--muted);font-size:15.5px;line-height:1.95}
+.steps p b{color:var(--paper);font-weight:600}
+.keys{list-style:none;margin-top:clamp(22px,3vw,34px);padding:0;border:1px solid var(--thin);border-radius:18px;overflow:hidden;background:#ffffff05}
+.keys li{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:6px 18px;padding:15px 20px;border-top:1px solid var(--thin);font-size:14.5px;line-height:1.8;align-items:baseline}
+.keys li:first-child{border-top:0}
+.keys b{font-weight:700;letter-spacing:.03em}
+.keys span{color:var(--muted)}
+
+/* 数字卡 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(26px,3.6vw,40px)}
+.fact{border:1px solid var(--thin);border-radius:20px;padding:clamp(20px,2.4vw,30px);background:linear-gradient(160deg,#ffffff0d,transparent 58%)}
+.fact .big{display:block;width:fit-content;font-size:clamp(34px,4.2vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1;transform:skewX(-6deg);white-space:nowrap}
+.fact .big em{font-style:normal;color:var(--accent)}
+.fact .label{display:block;margin-top:14px;font:500 11.5px/1.6 var(--mono);letter-spacing:.12em;color:var(--muted)}
+.fact p{margin-top:9px;color:var(--muted);font-size:14.5px;line-height:1.9}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:clamp(22px,2.6vw,30px);color:var(--muted);font-size:14px;line-height:1.85}
+.note b{color:var(--accent);font-size:15px;line-height:1.6;flex:none}
+
+/* 截图墙 */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,20px);margin-top:clamp(38px,5vw,68px)}
+.shots figure{border:1px solid var(--thin);border-radius:16px;overflow:hidden;background:#08161d}
+.shots img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.shots figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px 13px;border-top:1px solid var(--thin);font:500 12px/1.6 var(--mono);letter-spacing:.05em;color:var(--muted)}
+.shots figcaption b{color:var(--paper);font-weight:500;white-space:nowrap}
+
+/* 制作手记 */
+.making h3{font-size:clamp(20px,2.2vw,28px);font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.making p{margin-top:12px;max-width:46em;color:var(--muted);font-size:15.5px;line-height:2}
+.making p b{color:var(--paper);font-weight:600}
+
+/* 页脚 */
+.foot{margin-top:clamp(30px,5vw,70px);border-top:1px solid var(--thin);padding:clamp(28px,3.6vw,48px) 0 clamp(40px,6vw,72px)}
+.footTop{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px 28px}
+.footName{display:block;font-size:clamp(30px,3.6vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1.1;transform:skewX(-6deg);width:fit-content}
+.footName i{font:italic 400 .62em/1 var(--serif);color:var(--accent);margin-left:8px;letter-spacing:-.02em}
+.footWho{margin-top:12px;font-size:15px;line-height:1.8;color:#dcd7c7}
+.footLinks{display:flex;flex-wrap:wrap;gap:10px}
+.footFine{margin-top:clamp(22px,3vw,34px);padding-top:18px;border-top:1px solid var(--thin);font-size:13px;line-height:1.95;color:var(--muted);max-width:56em}
+.footFine a{color:var(--paper);border-bottom:1px solid var(--thin);padding-bottom:2px;transition:color .2s,border-color .2s}
+.footFine a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* 人数码：全屏试玩弹窗 */
+#playgame{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#06121a;color:#f7f1df;overflow:hidden}
+#playgame::backdrop{background:#000c}
+#playgame[open]{display:flex;flex-direction:column;animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0}to{opacity:1}}
+.gameBar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:9px clamp(12px,2vw,26px);background:#07161d;border-bottom:1px solid #ffffff1f}
+.gameBar .kicker{color:#acb5b5;gap:12px;font-size:12px;letter-spacing:.12em}
+.gameBar .kicker b{color:var(--accent);font-size:16px;line-height:1}
+.pair{display:flex;align-items:center;gap:8px}
+.round{width:40px;height:40px;flex:none;border:1px solid #ffffff38;border-radius:50%;color:#f7f1df;transition:color .2s,background-color .25s,border-color .2s}
+.round svg{width:22px;height:22px}
+.round:hover{background:#f7f1df;color:#07161d;border-color:#f7f1df}
+.stage{position:relative;flex:1;min-height:0;background:#06121a}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#06121a}
+
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.titleRow,.lede,.tags,.cta,.cover,.coverFoot{animation:rise .75s cubic-bezier(.2,.7,.2,1) both}
+.lede{animation-delay:.05s}.tags{animation-delay:.1s}.cta{animation-delay:.14s}.cover{animation-delay:.12s}.coverFoot{animation-delay:.18s}
+
+@media(max-width:900px){.bar nav{display:none}}
+@media(max-width:760px){
+ .bar .ghost{display:none}
+ .brand{font-size:19px}.brand small{display:none}
+ .steps li,.making li{grid-template-columns:44px 1fr;gap:4px 12px}
+ .num{font-size:28px}
+ .steps p,.making p{font-size:14.5px;line-height:1.9}
+ .facts{grid-template-columns:1fr}
+ .keys li{grid-template-columns:1fr;gap:2px;padding:13px 16px}
+ .shots{grid-template-columns:1fr}
+ .gameBar{padding:6px 12px;gap:8px}.gameBar .kicker{font-size:11px;letter-spacing:.08em;gap:8px}.gameBar .kicker i{display:none}.round{width:38px;height:38px}
+}
+@media(max-width:420px){.bar .pill{height:42px;padding:0 16px;font-size:13px}.pill.big{height:50px;padding:0 22px;font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header class="bar" id="bar">
+<a class="brand" href="../../../index.html"><img src="../../../sprout.svg" alt="" width="28" height="28" onerror="this.style.display='none'">菜呀菜<small>XIAOCAI</small></a>
+<nav aria-label="站点导航"><a href="../../../index.html#play">可玩区</a><a href="../../../index.html#works">作品集</a><a href="../../../index.html#about">关于我</a></nav>
+<div class="barTools"><a class="pill ghost" href="../" target="_blank" rel="noopener">全屏玩 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="pill filled" data-play>开始守夜 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button></div>
+</header>
+
+<main>
+<section class="hero">
+<div class="wrap">
+<nav class="crumbs" aria-label="面包屑"><a href="../../../index.html">首页</a><i>/</i><a href="../../../index.html#play">可玩小游戏</a><i>/</i><b>守灯 Lantern Keeper</b></nav>
+<div class="titleRow"><h1>守灯</h1><p class="en">Lantern Keeper</p></div>
+<p class="lede">夜色落下来，星光都往灯火里坠。替小店里的那盏灯守一整夜：微光轻点、流火按住、星雨连点三下，在星光碰到灯晕的那一瞬接住它。三更守完，天也就亮了。手机和电脑打开网页就能玩，不用下载。</p>
+<ul class="tags" aria-label="项目标签"><li>节奏小游戏</li><li>Canvas 2D</li><li>Web Audio</li><li>单文件 56 KB</li><li>2026</li></ul>
+<div class="cta"><button class="pill filled big" data-play>开始守夜 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg></button><a class="pill big" href="#how">怎么玩 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a></div>
+<button class="cover" data-play aria-label="在线试玩守灯 Lantern Keeper">
+<img src="../../../play-lantern.webp" width="1280" height="664" alt="《守灯 Lantern Keeper》游戏画面：夜色里一盏灯笼亮起，星光沿着光圈滑落，左上角显示 1,118 星光与初更进度">
+<span class="coverBadge"><b>✦</b> 在线试玩 · 不用下载</span>
+<span class="coverPlay" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5a1.6 1.6 0 0 1 2.42-1.37l11.2 6.75a1.6 1.6 0 0 1 0 2.74l-11.2 6.75A1.6 1.6 0 0 1 6 18z"></path></svg></span>
+</button>
+<div class="coverFoot"><p><b>在线试玩 · 不用下载</b><span>鼠标 · 触屏 · 空格键都可以，建议开启声音</span></p><a class="pill" href="../" target="_blank" rel="noopener">全屏玩 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
+</div>
+</section>
+
+<section class="wrap sec" id="how">
+<div class="kicker"><strong>01</strong> / HOW TO PLAY<i></i>玩法说明</div>
+<h2>怎么玩 <i>How to play</i></h2>
+<ol class="steps">
+<li><b class="num">01</b><div><h3>星光会从三个方向落下来</h3><p>灯的左边、中间、右边，每一颗星光都套着一圈刻度光环，慢慢滑向中央那盏灯笼。不用记方向，也没有分轨按键——<b>整块屏幕都是你的手</b>。第一次遇到每种星光，屏幕下方会停一下，用一句话教你怎么接。</p></div></li>
+<li><b class="num">02</b><div><h3>微光 <span>轻点一下</span></h3><p>刻度环碰到里面那圈<b>灯晕</b>的一瞬，轻点屏幕任意位置，或按一下空格。准头在 <b>±0.052 秒</b>以内亮起「点亮」，<b>±0.12 秒</b>以内算「接住」（得分为满分的 55%）。</p></div></li>
+<li><b class="num">03</b><div><h3>流火 <span>按住不放，直到烧满</span></h3><p>金光更重的那颗，要在灯晕处按住，等火沿着环烧满一圈再松手（初更要 <b>0.32 秒</b>，三更缩到 0.25 秒）；松早了火光就灭了。按得准是「满盏」，晚一点是「稳住」。</p></div></li>
+<li><b class="num">04</b><div><h3>星雨 <span>连点三下，一气呵成</span></h3><p>同一颗星连着落三下，叮、叮、叮。二更、三更越落越密，三更要 <b>0.15 秒</b>点一下。别抢拍——抢拍会「落空」，不熄灯芯，但连击会清零。</p></div></li>
+<li><b class="num">05</b><div><h3>灯芯只有三颗，别让灯灭了</h3><p>漏接一颗就熄一根灯芯（左下角的三颗菱形），三根都灭，这一夜提前结束。每接一颗星，连击倍率加 0.04，<b>25 连封顶 ×2</b>；微光 100 分、流火 200 分、星雨每颗 90 分。</p></div></li>
+</ol>
+<ul class="keys">
+<li><b>鼠标 / 手指</b><span>点一下就是接星，按住就是蓄流火；一只手按住、另一只手点别的星也可以（支持多指）</span></li>
+<li><b>空格键 / 回车</b><span>空格等于轻点一下、按住空格等于流火；在开始页和结算页，按空格或回车就能开始</span></li>
+<li><b>右上角两个小圆钮</b><span>「音」开关声音，「重」随时把这一夜从头再来</span></li>
+</ul>
+<div class="facts">
+<div class="fact"><b class="big"><em>3</em> 更</b><span class="label">初更 · 掌灯 → 二更 · 风起 → 三更 · 星落</span><p>每更一团星光：21、27、31 颗；拍子从 0.62 秒一路收紧到 0.455 秒，越到后面灯越沉。</p></div>
+<div class="fact"><b class="big"><em>79</em> 颗</b><span class="label">一整夜的全部星光 · 四档评级</span><p>微光 33、流火 13、星雨 11 组（每组 3 颗）。一颗不落、点亮九成以上才是 S「灯火通明」，往下依次是 A「一室暖光」、B「微光不灭」、C「夜深星稀」。</p></div>
+<div class="fact"><b class="big"><em>56</em> KB</b><span class="label">一个 HTML 文件 · 0 个素材文件</span><p>画面、音色、谱面、存档全装在同一个文件里，不加载图片和音频，断网也能玩。</p></div>
+</div>
+<p class="note"><b>✦</b><span>最佳成绩存在你自己的浏览器里（localStorage），不上传；换一台设备、换一个浏览器，都要从头守起。</span></p>
+<div class="shots">
+<figure><img loading="lazy" src="./shots/shot-title.webp" width="1280" height="800" alt="守灯开始页：标题下并排三枚胶囊，分别写着微光 轻点一下、流火 按住一直烧满、星雨 连点三下，下方是开始守夜按钮"><figcaption><b>开始页</b><span>三种星光，各一句话</span></figcaption></figure>
+<figure><img loading="lazy" src="./shots/shot-glow.webp" width="1280" height="800" alt="初更游戏画面：左上角显示 1,118 星光，中央灯笼亮起，刻度光环收束在灯晕上"><figcaption><b>初更 · 点亮</b><span>光环碰到灯晕，灯就亮一圈</span></figcaption></figure>
+<figure><img loading="lazy" src="./shots/shot-result-a.webp" width="1280" height="800" alt="结算页：评级 A 一室暖光，14,204 星光并带新纪录徽章，61 点亮、18 接住、0 熄灭、79 最长连"><figcaption><b>一夜守毕</b><span>A「一室暖光」14,204 分</span></figcaption></figure>
+<figure><img loading="lazy" src="./shots/shot-result-c.webp" width="1280" height="800" alt="结算页：灯芯燃尽，评级 C 夜深星稀，0 分，熄灭 3 次"><figcaption><b>灯芯燃尽</b><span>夜深了，灯灭了 · C「夜深星稀」</span></figcaption></figure>
+</div>
+</section>
+
+<section class="wrap sec" id="making">
+<div class="kicker"><strong>02</strong> / MAKING OF<i></i>制作手记</div>
+<h2>怎么做出来的 <i>Making of</i></h2>
+<ol class="making">
+<li><b class="num">01</b><div><h3>把灯做成一台节拍器</h3><p>节奏游戏常见的手感就三件事：点一下、按住、连打。换成灯的语言，就是<b>微光、流火、星雨</b>。三颗星从灯的左侧、中间、右侧滑进来，但没有分轨按键——不管它从哪边来，整块屏幕都是你的手；每颗星套一圈刻度环，把「什么时候按」直接画出来。</p></div></li>
+<li><b class="num">02</b><div><h3>判定叫「碰到灯晕」</h3><p>刻度环碰到灯晕的瞬间才算数：±52 毫秒以内是「点亮 / 满盏」，±120 毫秒以内是「接住 / 稳住」（分数 ×0.55），再晚就「熄灭」。微光 100 分、流火 200 分、星雨每颗 90 分；连击每多一连加 4%，25 连封顶两倍。空点不扣灯芯，但连击归零。</p></div></li>
+<li><b class="num">03</b><div><h3>每一颗星都是下一个音</h3><p>没有循环播放的 BGM。接住一颗星，就沿 C 宫五声音阶（宫商角徵羽，跨三个八度）弹出旋律的下一个音：点亮弹原调亮音，接住弹低八度轻声；三更各有 16 音的旋律，一整首曲子是玩家自己一颗一颗弹完的。接漏时连击归零，旋律不会替你补音，下一颗接住了才继续往下走。</p></div></li>
+<li><b class="num">04</b><div><h3>一个音频文件都没有</h3><p>声音全部是 Web Audio 实时算出来的：拨弦是三层正弦泛音（f、2f、4f）叠一点带通噪声当拨片；流火是一条从 196Hz 上扬到 392Hz 的三角波，随按住时长爬升；熄灭是一对 246.9Hz / 261.6Hz 差半音的三角波，混着鼓和噪声；每更开场的钟、收尾的锣，还有五个振荡器叠出的低频铺底，越往后截止频率越高、越紧。混响也是现场生成的一段 2.4 秒衰减噪声脉冲响应。</p></div></li>
+<li><b class="num">05</b><div><h3>56 KB 的单文件</h3><p>画面全部用 Canvas 2D 手绘：绕灯旋转的虚线轨道、点亮时的冲击波、射线和粒子、漏接时的红闪与抖屏、连击满了灯芯更亮；没有引擎、没有框架、没有图片素材。谱面是三更各一行手写数字——拍点和方向，改一颗星只改一个数。整个游戏 56 KB，双击就能玩，也能像现在这样嵌在作品集里。</p></div></li>
+</ol>
+</section>
+
+<footer class="foot"><div class="wrap">
+<div class="footTop">
+<div><b class="footName">守灯<i>Lantern Keeper</i></b><p class="footWho">画面、程序、谱面与配乐：小菜（菜呀菜）· 78019078.best</p></div>
+<div class="footLinks"><a class="pill filled" href="../" target="_blank" rel="noopener">再守一夜 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="pill" href="../../../index.html#play">回到作品集</a></div>
+</div>
+<p class="footFine">技术：Canvas 2D + 原生 JavaScript + Web Audio，无第三方引擎。图片文件 0 个、音频文件 0 个，唯一的外部请求是 Noto Sans SC 字体（加载不到就回退系统字体）。<br>© 2026 菜呀菜 · 小菜 · <a href="../../../index.html#works">看看别的作品 ↗</a></p>
+</div></footer>
+</main>
+
+<dialog id="playgame" aria-label="守灯 Lantern Keeper 小游戏">
+<div class="gameBar"><div class="kicker"><b>✦</b> LANTERN KEEPER <i></i> 在线试玩</div><div class="pair"><a class="round" href="../" target="_blank" rel="noopener" aria-label="在新窗口打开游戏" title="在新窗口打开"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><button class="round" data-close aria-label="关闭游戏" title="关闭游戏（Esc）"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div>
+<div class="stage" id="stage"></div>
+</dialog>
+
+<script>
+(function(){
+ var $=function(s,r){return (r||document).querySelector(s)};
+ var bar=$('#bar');
+ function dock(){bar.classList.toggle('docked',window.scrollY>20)}
+ window.addEventListener('scroll',dock,{passive:true});dock();
+
+ var dlg=$('#playgame'),stage=$('#stage');
+ function openGame(){
+  if(!stage.firstChild){
+   var f=document.createElement('iframe');
+   f.title='守灯 Lantern Keeper 小游戏';f.allow='autoplay; fullscreen';f.allowFullscreen=true;f.src='../';
+   f.addEventListener('load',function(){try{f.contentWindow.addEventListener('keydown',function(e){if(e.key==='Escape')dlg.close()})}catch(e){}});
+   stage.appendChild(f);
+  }
+  if(!dlg.open)dlg.showModal();
+  try{stage.firstChild.focus()}catch(e){}
+ }
+ dlg.addEventListener('close',function(){stage.replaceChildren()});
+ $('[data-close]',dlg).addEventListener('click',function(){dlg.close()});
+ dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+ document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-play]'):null;
+  if(t){e.preventDefault();openGame()}
+ });
+})();
+</script>
+</body></html>
