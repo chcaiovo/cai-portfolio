@@ -1224,6 +1224,51 @@ function drawBubbleBox(g,x,y,text,opt){
  for(var j=0;j<lines.length;j++){g.fillText(lines[j],x,by+8+lh*(j+.5));}
  g.restore();
 }
+function charStar(g,cx,cy,r1,r2,rot){
+ g.beginPath();
+ for(var i=0;i<10;i++){
+  var a=rot+i*Math.PI/5,r=(i%2)?r2:r1;
+  var x=cx+Math.sin(a)*r,y=cy-Math.cos(a)*r;
+  if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+ }
+ g.closePath();
+}
+/* 小菜的头发：奶油白蓬松云朵发 + 头顶大卷 + 月亮小鱼发卡（参考图） */
+function charCurl(g,hy){
+ g.save();
+ g.lineJoin='round';
+ for(var pass=0;pass<2;pass++){
+  g.strokeStyle=pass?'#fdf8fc':'#d9cbe6';g.lineWidth=pass?8:12;g.lineCap='round';
+  g.beginPath();g.moveTo(5,hy-29);
+  g.bezierCurveTo(8,hy-42,27,hy-44,28,hy-33);
+  g.bezierCurveTo(28,hy-26,19,hy-25,17.5,hy-30.5);
+  g.stroke();
+ }
+ g.restore();
+}
+function charClip(g,cx,cy,flip){
+ g.save();g.translate(cx,cy);g.scale(flip?-1:1,1);
+ /* 月亮 */
+ g.fillStyle='#ffe08a';g.strokeStyle='rgba(190,140,40,.6)';g.lineWidth=1.4;
+ g.beginPath();g.arc(0,0,7.8,Math.PI*0.30,Math.PI*1.62,false);g.arc(2.7,-1.3,6.3,Math.PI*1.44,Math.PI*0.52,true);g.closePath();g.fill();g.stroke();
+ /* 蓝小鱼（上） */
+ g.save();g.translate(-1,-9.4);g.rotate(-0.35);
+ g.fillStyle='#a9c7f5';g.strokeStyle='#7fa3dd';g.lineWidth=1.3;
+ g.beginPath();g.ellipse(0,0,7.4,4.3,0,0,TAU);g.fill();g.stroke();
+ g.beginPath();g.moveTo(6.2,0);g.lineTo(11.4,-3.7);g.lineTo(11.4,3.7);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#2c3e63';g.beginPath();g.arc(-3.3,-0.8,1.05,0,TAU);g.fill();
+ g.restore();
+ /* 紫小鱼（下） */
+ g.save();g.translate(-2,7.6);g.rotate(0.3);
+ g.fillStyle='#cbb6ee';g.strokeStyle='#a58fd4';g.lineWidth=1.3;
+ g.beginPath();g.ellipse(0,0,5.8,3.6,0,0,TAU);g.fill();g.stroke();
+ g.beginPath();g.moveTo(4.8,0);g.lineTo(9,-3);g.lineTo(9,3);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#4b3a6e';g.beginPath();g.arc(-2.6,-0.7,0.95,0,TAU);g.fill();
+ g.restore();
+ /* 小闪光 */
+ g.fillStyle='rgba(255,255,255,.95)';charStar(g,-1.5,-1.6,2.7,1.0,0.4);g.fill();
+ g.restore();
+}
 function drawPlayerEntity(g,t){
  var p=player;
  var moving=p.moving;
@@ -1231,134 +1276,175 @@ function drawPlayerEntity(g,t){
  var dir=p.face;
  var side=(dir==='left'||dir==='right');
  var sgn=dir==='left'?-1:(dir==='right'?1:0);
+ var HAIR='#fdf8fc',HAIR_SH='#e9ddf2',HAIR_DEEP='#d6c7e4',STREAK='#cdd9fb';
+ var SKIN='#ffe6d3',CLOTH='#a9bfec',CLOTH_DK='#8298d3',CLOTH_LT='#bccdf5',CREAM='#fff7ee',SHOE='#fffbf6',GOLD='#ffe08a',FRAME='#151515';
  g.save();
  g.translate(p.x,p.y);
  /* 影子 */
- g.fillStyle='rgba(20,50,22,.28)';g.beginPath();g.ellipse(0,3,26,9.5,0,0,TAU);g.fill();
+ g.fillStyle='rgba(20,50,22,.28)';g.beginPath();g.ellipse(0,3,27,9.5,0,0,TAU);g.fill();
  var swing=moving?Math.sin(p.walk):0;
- /* 腿和鞋 */
- var legOffs=side?[-3,3]:[-11,11];
+ /* 腿和鞋：奶白短袜 + 小白鞋（浅蓝搭扣） */
+ var legOffs=side?[-3,3]:[-10,10];
  for(var i=0;i<2;i++){
   var sw=swing*(i===0?1:-1)*(moving?9:0);
   var lx=legOffs[i];
   g.save();g.translate(lx,-22);g.rotate(moving?sw*0.05:0);
-  g.fillStyle='#4d5f80';rr(g,-6.5,0,13,20,6);g.fill();
-  g.fillStyle='#fff3dc';rr(g,-8,15-sw*0.5,17,11,5.5);g.fill();
-  g.strokeStyle='rgba(120,90,60,.55)';g.lineWidth=2;rr(g,-8,15-sw*0.5,17,11,5.5);g.stroke();
+  g.fillStyle='#f7eef6';rr(g,-5.6,0,11.2,18,5.5);g.fill();
+  g.strokeStyle='rgba(120,105,150,.35)';g.lineWidth=2;rr(g,-5.6,0,11.2,18,5.5);g.stroke();
+  var sy=13-sw*0.5;
+  g.fillStyle=SHOE;rr(g,-9,sy,18,13,6.5);g.fill();
+  g.strokeStyle='rgba(110,100,140,.5)';g.lineWidth=2.2;rr(g,-9,sy,18,13,6.5);g.stroke();
+  g.fillStyle=CLOTH;rr(g,-9,sy+2.8,18,4.2,2.1);g.fill();
+  g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(-3.5,sy+9.4,4.4,1.5,0,0,TAU);g.fill();
   g.restore();
  }
- /* 身体（珊瑚色卫衣） */
+ /* 身体：奶油色上衣 + 浅蓝背带裤 */
  g.save();g.translate(0,bob*.5);
- g.fillStyle='#ff643f';rr(g,-21,-62,42,42,15);g.fill();
- g.strokeStyle='rgba(150,50,25,.45)';g.lineWidth=2.6;rr(g,-21,-62,42,42,15);g.stroke();
- g.fillStyle='rgba(190,60,30,.4)';rr(g,-21,-30,42,10,6);g.fill();
- g.fillStyle='#ff7c5b';g.beginPath();g.ellipse(0,-58,19,8,0,0,TAU);g.fill();
- /* 口袋 */
- g.strokeStyle='rgba(150,50,25,.5)';g.lineWidth=2.4;g.beginPath();g.moveTo(-10,-40);g.quadraticCurveTo(0,-34,10,-40);g.stroke();
- /* 抽绳 */
- g.strokeStyle='#fff3dc';g.lineWidth=2.6;g.lineCap='round';
- g.beginPath();g.moveTo(-5,-56);g.lineTo(-5,-46);g.moveTo(5,-56);g.lineTo(5,-46);g.stroke();
- g.fillStyle='#fff3dc';g.beginPath();g.arc(-5,-45,2.2,0,TAU);g.arc(5,-45,2.2,0,TAU);g.fill();
- /* 手臂（走路摆动） */
+ g.fillStyle=CREAM;rr(g,-23,-67,46,32,16);g.fill();
+ g.strokeStyle='rgba(150,130,120,.35)';g.lineWidth=2.4;rr(g,-23,-67,46,32,16);g.stroke();
+ g.fillStyle=CLOTH;rr(g,-22,-59,44,45,16);g.fill();
+ g.strokeStyle=CLOTH_DK;g.lineWidth=2.6;rr(g,-22,-59,44,45,16);g.stroke();
+ /* 裤脚折边 */
+ g.fillStyle='rgba(110,135,195,.28)';rr(g,-22,-30,44,16,11);g.fill();
+ /* 肩带 */
+ g.fillStyle=CLOTH;g.strokeStyle=CLOTH_DK;g.lineWidth=2;
+ rr(g,-17,-69,8,22,3.5);g.fill();g.stroke();
+ rr(g,9,-69,8,22,3.5);g.fill();g.stroke();
+ /* 金黄星星扣 */
+ g.fillStyle=GOLD;g.strokeStyle='rgba(185,135,40,.65)';g.lineWidth=1.5;
+ charStar(g,-13,-50.5,4.6,2.1,0);g.fill();g.stroke();
+ charStar(g,13,-50.5,4.6,2.1,0);g.fill();g.stroke();
+ /* 围兜 + 口袋小鱼刺绣 */
+ g.fillStyle=CLOTH_LT;rr(g,-13.5,-55,27,25,7);g.fill();
+ g.strokeStyle=CLOTH_DK;g.lineWidth=2.2;rr(g,-13.5,-55,27,25,7);g.stroke();
+ g.fillStyle=CLOTH;rr(g,-9.5,-42,19,10.5,4);g.fill();
+ g.strokeStyle=CLOTH_DK;g.lineWidth=1.8;rr(g,-9.5,-42,19,10.5,4);g.stroke();
+ g.strokeStyle='#fffdf6';g.lineWidth=1.9;g.lineCap='round';
+ g.beginPath();g.arc(-1.6,-36.8,3.4,-0.95,0.95,false);g.stroke();
+ g.beginPath();g.arc(1.6,-36.8,3.4,Math.PI-0.95,Math.PI+0.95,false);g.stroke();
+ /* 手臂：奶油泡泡袖 + 小手 */
  var armSw=moving?swing*8:0;
  var armXs=side?[0]:[-25,25];
  for(var a=0;a<armXs.length;a++){
   var ax=armXs[a]+(side?sgn*4:0);
   g.save();g.translate(ax,-55);g.rotate((side?swing*.5:armSw*(a===0?1:-1)*.03));
-  g.fillStyle='#f45a38';rr(g,-6,0,12,24,6);g.fill();
-  g.fillStyle='#ffd9b8';g.beginPath();g.arc(0,24,6.6,0,TAU);g.fill();g.strokeStyle='rgba(140,90,60,.45)';g.lineWidth=1.8;g.stroke();
+  g.fillStyle=CREAM;g.beginPath();g.ellipse(0,7.5,9.2,12,0,0,TAU);g.fill();
+  g.strokeStyle='rgba(150,130,120,.38)';g.lineWidth=2.2;g.stroke();
+  g.strokeStyle=CLOTH;g.lineWidth=2.6;g.lineCap='round';g.beginPath();g.moveTo(-6.2,16);g.quadraticCurveTo(0,19,6.2,16);g.stroke();
+  g.fillStyle=SKIN;g.beginPath();g.arc(0,23,6.4,0,TAU);g.fill();
+  g.strokeStyle='rgba(160,105,85,.45)';g.lineWidth=1.8;g.stroke();
   g.restore();
  }
  g.restore();
  /* 头 */
- g.save();g.translate(sgn*3*0,bob);
- var hy=-78;
+ g.save();g.translate(0,bob);
+ var hy=-80;
  var HX=sgn*4;
- /* 发顶嫩芽（菜呀菜） */
- g.save();g.translate(-2,hy-31);g.rotate(Math.sin(time*2.6)*.08);
- g.strokeStyle='#4ea343';g.lineWidth=3.4;g.lineCap='round';g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(1,-6,0,-10);g.stroke();
- g.fillStyle='#6cc44c';g.beginPath();g.ellipse(-6,-13,7,4,-0.55,0,TAU);g.fill();
- g.fillStyle='#8edb64';g.beginPath();g.ellipse(6,-13,7,4,0.55,0,TAU);g.fill();
- g.strokeStyle='rgba(50,110,40,.55)';g.lineWidth=1.6;g.beginPath();g.ellipse(-6,-13,7,4,-0.55,0,TAU);g.stroke();g.beginPath();g.ellipse(6,-13,7,4,0.55,0,TAU);g.stroke();
- g.restore();
- /* 后脑（朝上时整颗头都是头发） */
+ /* 后层头发：蓬松云朵轮廓 */
+ g.fillStyle=HAIR_SH;
+ g.beginPath();
+ if(side){
+  g.arc(-sgn*10,hy-8,25,0,TAU);
+  g.arc(-sgn*22,hy+2,18,0,TAU);
+  g.arc(0,hy+8,30,0,TAU);
+ }else{
+  g.arc(0,hy-14,25,0,TAU);
+  g.arc(-25,hy-4,19,0,TAU);g.arc(25,hy-4,19,0,TAU);
+  g.arc(-29,hy+10,16,0,TAU);g.arc(29,hy+10,16,0,TAU);
+  g.arc(0,hy+6,31,0,TAU);
+ }
+ g.fill();
+ /* 朝上：整颗头都是蓬松白发 */
  if(dir==='up'){
-  g.fillStyle='#3b2b29';g.beginPath();g.arc(0,hy,31,0,TAU);g.fill();
-  g.fillStyle='#4b3835';g.beginPath();g.ellipse(-8,hy-12,14,9,-0.4,0,TAU);g.fill();
-  /* 两侧镜腿 */
-  g.strokeStyle='#1d1b1b';g.lineWidth=3.2;g.lineCap='round';g.beginPath();g.moveTo(-26,hy+2);g.lineTo(-31,hy+4);g.moveTo(26,hy+2);g.lineTo(31,hy+4);g.stroke();
-  /* 耳朵 */
-  g.fillStyle='#ffd2ab';g.beginPath();g.arc(-28,hy+4,6,0,TAU);g.arc(28,hy+4,6,0,TAU);g.fill();
+  g.fillStyle=HAIR;
+  g.beginPath();
+  g.arc(-6,hy-16,20,0,TAU);g.arc(14,hy-10,19,0,TAU);
+  g.arc(-16,hy+2,16,0,TAU);g.arc(10,hy+4,18,0,TAU);g.arc(0,hy+15,17,0,TAU);
+  g.fill();
+  g.fillStyle='rgba(214,199,228,.55)';
+  g.beginPath();g.ellipse(-14,hy+18,14,5,-0.2,0,TAU);g.fill();
+  charCurl(g,hy);
+  charClip(g,25,hy-17,true);
   g.restore();g.restore();return;
  }
  /* 脸 */
- var skin=g.createLinearGradient(0,hy-24,0,hy+28);skin.addColorStop(0,'#ffe3c8');skin.addColorStop(1,'#ffd2ab');
- g.fillStyle=skin;g.beginPath();g.arc(HX*0.5,hy,30,0,TAU);g.fill();
- g.strokeStyle='rgba(150,100,70,.4)';g.lineWidth=2.4;g.stroke();
- if(side){/* 耳朵（另一侧） */
-  g.fillStyle='#ffd2ab';g.beginPath();g.arc(-sgn*26,hy+4,6.5,0,TAU);g.fill();g.strokeStyle='rgba(150,100,70,.4)';g.lineWidth=2;g.stroke();
- }else{
-  g.fillStyle='#ffd2ab';g.beginPath();g.arc(-29,hy+4,6,0,TAU);g.arc(29,hy+4,6,0,TAU);g.fill();
- }
+ var skin=g.createLinearGradient(0,hy-22,0,hy+30);skin.addColorStop(0,'#ffeade');skin.addColorStop(1,'#ffd8bf');
+ g.fillStyle=skin;g.beginPath();g.arc(HX*0.5,hy+2,29,0,TAU);g.fill();
+ g.strokeStyle='rgba(170,110,85,.38)';g.lineWidth=2.2;g.stroke();
  /* 腮红 */
- g.fillStyle='rgba(255,125,105,.35)';
- if(side){g.beginPath();g.ellipse(HX*1.9,hy+11,7,4.4,0,0,TAU);g.fill();}
- else{g.beginPath();g.arc(-19,hy+11,6,0,TAU);g.arc(19,hy+11,6,0,TAU);g.fill();}
- /* 刘海：三团圆圆弧 */
- g.fillStyle='#3b2b29';
- g.beginPath();
- g.arc(HX*0.5-2,hy-12,29.5,Math.PI*1.02,Math.PI*1.98); /* 顶部大半圆 */
- g.closePath();g.fill();
- /* 刘海下摆 */
- var bangOff=side?HX*0.6:0;
- g.beginPath();g.arc(-13+bangOff,hy-13,11.5,0,TAU);g.fill();
- g.beginPath();g.arc(1+bangOff,hy-11,12.5,0,TAU);g.fill();
- g.beginPath();g.arc(15+bangOff,hy-14,10.5,0,TAU);g.fill();
- if(side){
-  /* 侧发：后脑一侧 */
-  g.beginPath();g.arc(-sgn*17,hy-2,16,0,TAU);g.fill();
-  g.beginPath();g.ellipse(-sgn*25,hy+6,7,12,0,0,TAU);g.fill();
- }else{
-  g.beginPath();g.ellipse(-27,hy+2,7.5,13,0,0,TAU);g.fill();
-  g.beginPath();g.ellipse(27,hy+2,7.5,13,0,0,TAU);g.fill();
+ g.fillStyle='rgba(255,150,150,.45)';
+ if(side){g.beginPath();g.ellipse(HX*2.4,hy+13,8,4.6,0,0,TAU);g.fill();}
+ else{g.beginPath();g.arc(-19,hy+13,6.4,0,TAU);g.arc(19,hy+13,6.4,0,TAU);g.fill();}
+ /* 眼睛：半睁困困眼（薄荷蓝），会眨眼 */
+ var open=(player.blink<=0);
+ var exs=side?[HX*1.85]:[-11.5,11.5];
+ for(var e=0;e<exs.length;e++){
+  var ex=exs[e],ey=hy+2.4;
+  if(open){
+   g.fillStyle='#bfe2de';g.beginPath();g.arc(ex,ey,5.1,0,TAU);g.fill();
+   g.fillStyle='#7fb9b7';g.beginPath();g.arc(ex,ey+1.9,3.0,0,TAU);g.fill();
+   g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(ex-1.6,ey-1.2,1.5,0,TAU);g.fill();
+   g.strokeStyle='#4b3a6e';g.lineWidth=4.4;g.lineCap='round';
+   g.beginPath();g.moveTo(ex-7,ey-4.4);g.quadraticCurveTo(ex,ey-6.8,ex+7,ey-4.4);g.stroke();
+  }else{
+   g.strokeStyle='#4b3a6e';g.lineWidth=3.6;g.lineCap='round';
+   g.beginPath();g.moveTo(ex-6,ey-1);g.quadraticCurveTo(ex,ey+2.6,ex+6,ey-1);g.stroke();
+  }
  }
+ /* 小鼻子 + 小嘴 */
+ g.fillStyle='#f3a8a1';
+ if(side){g.beginPath();g.ellipse(HX*1.1,hy+8,2.2,1.6,0,0,TAU);g.fill();}
+ else{g.beginPath();g.ellipse(0,hy+8.4,2.2,1.6,0,0,TAU);g.fill();}
+ g.fillStyle='#e6948e';
+ if(side){g.beginPath();g.ellipse(HX*2.3,hy+14,2.7,2.0,0,0,TAU);g.fill();}
+ else{g.beginPath();g.ellipse(0,hy+14.4,3.2,2.4,0,0,TAU);g.fill();}
+ /* 刘海：奶油白三团圆刘海 + 两侧鬓发 */
+ var bo=side?HX*0.9:0;
+ g.fillStyle=HAIR;
+ if(side){
+  g.beginPath();g.arc(HX*0.5+bo*0.5,hy-12,30,Math.PI*1.04,Math.PI*2.12);g.closePath();g.fill();
+  g.beginPath();g.arc(20+bo,hy-11,10.5,0,TAU);g.fill();
+  g.beginPath();g.arc(-9+bo,hy-14,12.5,0,TAU);g.fill();
+  g.beginPath();g.arc(6+bo,hy-12,11.5,0,TAU);g.fill();
+  g.beginPath();g.arc(-20+bo,hy-6,13.5,0,TAU);g.fill();
+  /* 后侧大鬓发 */
+  g.beginPath();g.arc(-sgn*16,hy+2,17,0,TAU);g.fill();
+  g.beginPath();g.ellipse(-sgn*27,hy+10,8,15,0,0,TAU);g.fill();
+ }else{
+  g.beginPath();g.arc(HX*0.5,hy-12,30,Math.PI*1.0,Math.PI*2.0);g.closePath();g.fill();
+  g.beginPath();g.arc(-15+bo,hy-15,12.5,0,TAU);g.fill();
+  g.beginPath();g.arc(1+bo,hy-14,11.5,0,TAU);g.fill();
+  g.beginPath();g.arc(15+bo,hy-15,12,0,TAU);g.fill();
+  g.beginPath();g.ellipse(-28,hy+6,8.5,16,0,0,TAU);g.fill();
+  g.beginPath();g.ellipse(28,hy+6,8.5,16,0,0,TAU);g.fill();
+ }
+ /* 刘海里的浅蓝挑染 */
+ g.fillStyle=STREAK;
+ g.beginPath();g.ellipse(1+bo,hy-9,5.2,8.6,0.05,0,TAU);g.fill();
  /* 头发高光 */
- g.strokeStyle='rgba(255,235,215,.35)';g.lineWidth=4;g.lineCap='round';
- g.beginPath();g.arc(-6+bangOff,hy-16,20,Math.PI*1.15,Math.PI*1.45);g.stroke();
- /* 眼睛 */
- var eh=player.blink>0?0.7:3.6;
- g.fillStyle='#2f2a26';
- if(side){
-  g.beginPath();g.ellipse(HX*1.85,hy+1,2.9,eh,0,0,TAU);g.fill();
- }else{
-  g.beginPath();g.ellipse(-11,hy+1,3,eh,0,0,TAU);g.fill();
-  g.beginPath();g.ellipse(11,hy+1,3,eh,0,0,TAU);g.fill();
- }
- /* 黑框眼镜 */
- g.strokeStyle='#1b1a1a';g.lineWidth=3.6;g.lineJoin='round';g.lineCap='round';
- g.fillStyle='rgba(255,255,255,.28)';
+ g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3.6;g.lineCap='round';
+ g.beginPath();g.arc(HX*0.5-4+bo,hy-21,19,Math.PI*1.12,Math.PI*1.42);g.stroke();
+ /* 黑框眼镜（小菜的标志） */
+ g.strokeStyle=FRAME;g.lineWidth=4.2;g.lineJoin='round';g.lineCap='round';
+ g.fillStyle='rgba(255,255,255,.22)';
  if(side){
   var gx=HX*1.85;
-  rr(g,gx-11,hy-6.5,22,15,5.5);g.fill();g.stroke();
-  g.beginPath();g.moveTo(gx-sgn*11,hy-1);g.lineTo(-sgn*27,hy+2);g.stroke();
-  /* 镜片反光 */
-  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;g.beginPath();g.moveTo(gx-6,hy+4);g.lineTo(gx-1,hy-4);g.stroke();
+  rr(g,gx-11.5,hy-5.5,22,16.5,6);g.fill();g.stroke();
+  g.beginPath();g.moveTo(gx-sgn*11.5,hy-0.5);g.lineTo(-sgn*28,hy+2);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2.2;
+  g.beginPath();g.moveTo(gx-6,hy+5.5);g.lineTo(gx-1,hy-2.5);g.stroke();
  }else{
-  rr(g,-22,hy-6.5,19.5,15,5.5);g.fill();g.stroke();
-  rr(g,2.5,hy-6.5,19.5,15,5.5);g.fill();g.stroke();
-  g.beginPath();g.moveTo(-2.5,hy-1);g.lineTo(2.5,hy-1);g.stroke();
-  g.beginPath();g.moveTo(-22,hy-1);g.lineTo(-28,hy+1);g.moveTo(22,hy-1);g.lineTo(28,hy+1);g.stroke();
-  /* 镜片反光 */
-  g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=2;
-  g.beginPath();g.moveTo(-17,hy+4);g.lineTo(-12,hy-4);g.moveTo(7.5,hy+4);g.lineTo(12.5,hy-4);g.stroke();
+  rr(g,-23.5,hy-5.5,20.5,16.5,6);g.fill();g.stroke();
+  rr(g,3,hy-5.5,20.5,16.5,6);g.fill();g.stroke();
+  g.beginPath();g.moveTo(-3,hy-0.5);g.lineTo(3,hy-0.5);g.stroke();
+  g.beginPath();g.moveTo(-23.5,hy-0.5);g.lineTo(-29.5,hy+2);g.moveTo(23.5,hy-0.5);g.lineTo(29.5,hy+2);g.stroke();
+  g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=2.2;
+  g.beginPath();g.moveTo(-18.5,hy+5.5);g.lineTo(-13.5,hy-2.5);g.moveTo(8,hy+5.5);g.lineTo(13,hy-2.5);g.stroke();
  }
- /* 嘴 */
- g.strokeStyle='#9a5642';g.lineWidth=2.4;g.lineCap='round';
- if(side){
-  g.beginPath();g.arc(HX*1.9+2,hy+11,4.2,0.25,Math.PI*0.72);g.stroke();
- }else{
-  g.beginPath();g.arc(0,hy+12,5,0.18*Math.PI,0.82*Math.PI);g.stroke();
- }
+ /* 头顶大卷 + 月亮小鱼发卡 */
+ charCurl(g,hy);
+ if(side){charClip(g,HX*0.5-sgn*13,hy-16,false);}
+ else{charClip(g,-29,hy-15,false);}
  g.restore();
  g.restore();
 }
