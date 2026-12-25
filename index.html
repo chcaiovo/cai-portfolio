@@ -37,8 +37,8 @@ nav a{position:relative}nav a:after{content:"";position:absolute;bottom:-7px;lef
 .menuBtn{gap:13px;padding:14px 0 14px 21px}
 .menuBtn b{width:27px;height:9px;border-block:1.5px solid currentColor}
 .menuBtn:hover,nav a:hover,.scrollTip:hover,.song:hover,footer a:hover{color:var(--accent)}
-.stage{height:185vh;height:185svh;position:relative;background:#07151c;color:#f9f3e3}
-#featured{position:absolute;bottom:0;height:100vh;height:100svh;pointer-events:none}
+.stage{height:100vh;height:100svh;position:relative;background:#07151c;color:#f9f3e3}
+#featured{height:0;pointer-events:none}
 .sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
 .homebg,.starfield,.portal,.shade,.heroFoot,.highlight,.portrait,.gleam{position:absolute}
 .homebg,.starfield,.portal,.shade{inset:0}
@@ -440,14 +440,9 @@ h1{font-size:13svh}
 <div class="line"><i>Welcome</i><span>小菜的博客</span></div>
 <div class="buttons"><a class="pill filled" href="#works">浏览作品集 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></a><a class="pill" href="#about">联系我 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div>
 </div>
-<div class="heroFoot"><a href="#featured" class="scrollTip"><b><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></b>向下滑动，浏览精选</a>
+<div class="heroFoot"><a href="#featured" class="scrollTip"><b><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></b>向下滑动，继续浏览</a>
 <button class="song" data-do="audio" aria-label="播放音乐"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span><span class="songName">晚风与星光</span><span class="songAction">播放音乐</span></button>
 </div>
-<div class="portal"><img src="./snow.webp" alt="" id="vista"><div class="shade"></div></div>
-<section class="highlight" aria-label="精选作品" inert>
-<div><div class="kicker"><span class="shiny">✦</span> SELECTED WORKS <em></em> <span id="slideNo"></span></div><h2 id="slideTitle"></h2><button class="pill" id="viewFeature">查看作品 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up-right" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></button></div>
-<div class="pair"><button class="round" id="prevHi" aria-label="上一幅精选"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><button class="round" id="nextHi" aria-label="下一幅精选"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button></div>
-</section>
 </div><div id="featured"></div></div>
 <div class="ribbon" aria-hidden="true"></div>
 <section class="section" id="daily" aria-label="AI日报">
@@ -542,38 +537,20 @@ $('#motion').onclick=()=>{still=!still;save('effects',still?'off':'on');prefs();
 $('.colors').onclick=e=>{if(e.target.dataset.color){accent=e.target.dataset.color;save('accent',accent);prefs()}};
 $('.starfield').innerHTML=Array.from({length:115},(_,i)=>'<b style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+(i%7?1:2)+'px;aspect-ratio:1;animation-delay:-'+Math.random()*5+'s"></b>').join('');
 $('.ribbon').innerHTML=('<div>'+('视觉设计 <b>✦</b> GRAPHIC DESIGN <b>✦</b> IP 角色 <b>✦</b> CHARACTERS <b>✦</b> 插画 <b>✦</b> ILLUSTRATION <b>✦</b> 短片 <b>✦</b> FILM <b>✦</b> ').repeat(2)+'</div>').repeat(2);
-const stage=$('.stage'),sticky=$('.sticky'),face=$('.portrait'),portal=$('.portal'),intro=$('.intro'),foot=$('.heroFoot'),hi=$('.highlight'),bar=$('.bar'),nav=all('nav a'),sections=all('main>.section');
-const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const bar=$('.bar'),nav=all('nav a'),sections=all('main>.section');
 let cat='全部',group='全部',query='',favorites=false,expanded=false,filtered=[],busy=false;
 function draw(){
  busy=false;
- const y=window.scrollY,W=sticky.clientWidth,H=sticky.clientHeight,p=Math.min(1,Math.max(0,y/(stage.offsetHeight-H))),t=still?0:smooth(p/.82),z=still?0:p*p;
- const x=face.offsetLeft+face.offsetWidth*.65,a=face.offsetTop+face.offsetHeight*.28,dx=(W/2-x)*t,dy=(H/2-a)*t;
- let mark=p>.81?'featured':'';
+ const y=window.scrollY;
+ let mark='';
  for(const s of sections)if(s.getBoundingClientRect().top<innerHeight*.45)mark=s.id;
  if(innerHeight+y>=document.documentElement.scrollHeight-3)mark='about';
  if(mark==='works'&&cat==='IP 设计')mark='ip';
  nav.forEach(n=>n.classList.toggle('active',n.hash==='#'+mark));
  bar.classList.toggle('docked',y>65);
- face.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+(1+z*5.8)+')';
- face.style.opacity=1-smooth((p-.74)/.19);
- intro.style.opacity=foot.style.opacity=1-smooth(p/.39);
- intro.inert=foot.inert=p>.38;
- portal.style.opacity=still?smooth((p-.38)/.23):smooth((p-.22)/.36);
- portal.style.clipPath=p>.92||still?'none':'circle('+(Math.hypot(W,H)*.72*smooth((p-.16)/.76))+'px at '+(x+dx)+'px '+(a+dy)+'px)';
- hi.style.opacity=smooth((p-.61)/.32);hi.inert=p<.69;
 }
 function queue(){if(!busy){busy=true;requestAnimationFrame(draw)}}
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
-const features=['snow','womens-suit','pisces-overalls','room-walnut-table','edit-jade'].map(byId);
-let slide=0;
-function showHi(delta=0){
- slide=(slide+delta+features.length)%features.length;const w=features[slide];
- $('#slideTitle').textContent=w.title;$('#slideNo').textContent=pad(slide+1)+' / '+pad(features.length)+(w.sample?' · AI 示例':'');
- portal.classList.toggle('custom',!w.sample);const img=$('#vista');img.src=w.media[0];img.style.objectFit=w.sample?'cover':'contain';
- portal.style.background=w.sample?'#061428':'linear-gradient(#05121bc9,#05121bd9),url("'+w.media[0]+'") center/cover';
-}
-showHi();$('#prevHi').onclick=()=>showHi(-1);$('#nextHi').onclick=()=>showHi(1);$('#viewFeature').onclick=()=>view(features[slide],features);
 const categories=['全部','可玩','平面设计','IP 设计','插画','场景设计','短片'];
 const groups=['全部','服装','家具'];
 const lead=['island-fishing','lantern-keeper','edit-jade','womens-suit','room-walnut-table','room-walnut-desk','pisces-overalls','pisces-bottle','room-cloud-sofa','room-oak-chair'].map(byId);
