@@ -1175,9 +1175,9 @@ function drawRodAndLine(g,tx,ty){ /* tx,ty: 浮漂目标位置（可能还没落
  var L=66;
  var tipX=handX+Math.cos(ang)*L,tipY=handY+Math.sin(ang)*L-10;
  g.save();g.lineCap='round';
- /* 手臂 */
- g.strokeStyle='#ff643f';g.lineWidth=12;g.beginPath();g.moveTo(player.x+15*Math.cos(ang)*0.3,player.y-50);g.lineTo(handX,handY);g.stroke();
- g.fillStyle='#ffd9b8';g.beginPath();g.arc(handX,handY,7,0,TAU);g.fill();g.strokeStyle='rgba(140,90,60,.5)';g.lineWidth=2;g.stroke();
+ /* 手臂（奶油泡泡袖） */
+ g.strokeStyle='#fff7ee';g.lineWidth=12;g.beginPath();g.moveTo(player.x+15*Math.cos(ang)*0.3,player.y-50);g.lineTo(handX,handY);g.stroke();
+ g.fillStyle='#ffe6d3';g.beginPath();g.arc(handX,handY,7,0,TAU);g.fill();g.strokeStyle='rgba(160,105,85,.5)';g.lineWidth=2;g.stroke();
  /* 鱼竿 */
  g.strokeStyle='#8a5a2e';g.lineWidth=5.5;g.beginPath();g.moveTo(handX-Math.cos(ang)*14,handY-Math.sin(ang)*14+2);g.lineTo(tipX,tipY);g.stroke();
  g.strokeStyle='#c98a52';g.lineWidth=2.2;g.beginPath();g.moveTo(handX-Math.cos(ang)*10,handY-Math.sin(ang)*10+1);g.lineTo(tipX-Math.cos(ang)*2,tipY);g.stroke();
