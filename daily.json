@@ -1,5 +1,65 @@
 [
   {
+    "no": 4,
+    "date": "2026-12-26",
+    "items": [
+      {
+        "source": "IT之家",
+        "published": "2026-12-26",
+        "url": "https://www.ithome.com/1/047/767.htm",
+        "tag": "大模型",
+        "title": "马斯克：22万块GB300训练3.6T循环模型20天完成",
+        "intro": "马斯克宣布SpaceX利用22万块GB300芯片在20天内完成3.6万亿参数循环模型训练，该模型采用Loop Transformer架构提升训练效率。",
+        "detail": "循环模型（Loop Transformer）通过重复执行Transformer层实现计算深度增加，不增加参数量但显著提升模型性能，适用于大规模模型训练场景。"
+      },
+      {
+        "source": "IT之家",
+        "published": "2026-12-26",
+        "url": "https://www.ithome.com/1/047/776.htm",
+        "tag": "AI商业",
+        "title": "Cerebras 全球最大AI芯片寿命争议引投资者集体诉讼",
+        "intro": "Cerebras 公司的晶圆级AI芯片被投资者指控实际寿命短于公开数据，导致其数据中心成本分摊计算可能失真。",
+        "detail": ""
+      },
+      {
+        "source": "人人都是产品经理",
+        "published": "2026-12-25",
+        "url": "https://www.woshipm.com/ai/6516971.html",
+        "tag": "AI学习",
+        "title": "WorkBuddy+ima打造「自进化」个人知识库",
+        "intro": "普通人用AI第一步是搭建个人知识库，而非盲目追新模型。通过WorkBuddy和ima工具，可沉淀经验、实现知识复利，避免陷入焦虑。",
+        "detail": "AI知识库存的是你解决问题的经验，而非通用信息。它能将个人流程标准转化为AI可调用的智能，避免重复劳动，提升效率。"
+      },
+      {
+        "source": "GameAI HOT",
+        "published": "2026-12-25",
+        "url": "https://gameaihot.top/items/s9f3wzgj7mcju359x8vy7qf9v",
+        "tag": "AI游戏",
+        "title": "TapTap制造11个月催生2.2万款AI游戏",
+        "intro": "TapTap制造平台在11个月内已帮助开发者快速生成2.2万款AI游戏，其中数百款游戏通过广告实现单款超万元收入。",
+        "detail": "TapTap制造是AI游戏智能体，支持云端与本地开发，可一键生成美术、音频等游戏资产，同时提供零分成社区和厂商信用体系，帮助开发者降低开发门槛。"
+      },
+      {
+        "source": "IT之家",
+        "published": "2026-12-26",
+        "url": "https://www.ithome.com/1/047/775.htm",
+        "tag": "智能体",
+        "title": "细节拉满：英伟达开源新 AI 智能体，可用代码生成可编辑的 3D 场景",
+        "intro": "英伟达研究员昨日发布开源智能体 nano-code2video，可直接用代码生成可编辑的 3D 场景，支持高精度物理模拟和细节渲染。",
+        "detail": "nano-skill 是一套开源技能，能大幅降低生成 3D 场景时的词元消耗，同时保持视频画质，使生成成本减少 69.3%。"
+      },
+      {
+        "source": "人人都是产品经理",
+        "published": "2026-12-25",
+        "url": "https://www.woshipm.com/ai/6517057.html",
+        "tag": "智能体",
+        "title": "小红书自研智能体框架Leto支撑百项AI业务落地",
+        "intro": "小红书推出自研智能体运行框架Leto，通过连接大模型与业务系统实现复杂C端交互，已支持AI搜索、投放等核心业务及上百个AI应用稳定运行。",
+        "detail": "Leto采用Java/Spring Boot技术，可直接嵌入现有业务系统，复用原有接口和人工确认流程，确保复杂任务在高并发下保持响应速度和状态一致性。"
+      }
+    ]
+  },
+  {
     "no": 3,
     "date": "2026-12-25",
     "items": [
