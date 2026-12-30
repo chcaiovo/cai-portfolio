@@ -1,5 +1,47 @@
 [
   {
+    "no": 8,
+    "date": "2026-12-30",
+    "items": [
+      {
+        "source": "IT之家",
+        "published": "2026-12-29",
+        "url": "https://www.ithome.com/1/049/410.htm",
+        "tag": "大模型",
+        "title": "谷歌 Gemini 测试端侧离线对话功能，支持下载 Gemma 4 模型",
+        "intro": "谷歌在最新 Android 版 Google 应用中测试了端侧离线对话功能，用户可下载 Gemma 4 模型在无网络时直接生成回复，且支持在对话中自由切换云端与端侧模型。",
+        "detail": "端侧离线对话：AI 模型在手机本地运行，断网时也能生成回复，用户无需在云端和本地模型间二选一，可实现同一对话中无缝切换。"
+      },
+      {
+        "source": "36氪",
+        "published": "2026-12-29",
+        "url": "https://36kr.com/p/4133022027245058",
+        "tag": "AI游戏",
+        "title": "玩家不按剧本走，AI游戏怎么接招？",
+        "intro": "美国创业公司Entropia开发的WorldOS应用，允许玩家在多个主题世界中自由选择身份和行动，AI实时推演后果。该应用已上线数月，年营收达千万美元，日本市场表现突出。",
+        "detail": "WorldOS将不同题材（如经营模拟、历史推演、恋爱综艺）整合为单一应用，玩家通过AI生成的剧情分支实现个性化体验，无需预设剧本。"
+      },
+      {
+        "source": "爱范儿",
+        "published": "2026-12-29",
+        "url": "https://www.ifanr.com/1705161",
+        "tag": "智能体",
+        "title": "OpenAI Codex Cloud 实现 iPhone 应用实时预览",
+        "intro": "OpenAI 新推出 Codex Cloud 服务，允许用户直接在 iPhone 上通过自然语言描述创建 iOS 应用预览，无需 Xcode 或 Mac 电脑。",
+        "detail": "实时预览：用户在 iPhone 上用自然语言描述应用需求，Codex Cloud 会即时生成可交互的 iOS 应用预览，无需提前配置开发环境。"
+      },
+      {
+        "source": "人人都是产品经理",
+        "published": "2026-12-29",
+        "url": "https://www.woshipm.com/ai/6518867.html",
+        "tag": "智能体",
+        "title": "美团推出全新小美 Personal Agent，能否挑战传统外卖App？",
+        "intro": "美团12月21日发布全新小美Personal Agent，主打从点外卖到消费全流程的智能助手，引发业内对能否取代传统App的讨论。",
+        "detail": "Personal Agent：专为用户定制的智能助手，能记住用户偏好、实时感知场景并执行跨时间任务，但目前仍需用户主动触发，无法完全替代传统App。"
+      }
+    ]
+  },
+  {
     "no": 7,
     "date": "2026-12-29",
     "items": [
