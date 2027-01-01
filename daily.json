@@ -1,5 +1,56 @@
 [
   {
+    "no": 10,
+    "date": "2027-01-01",
+    "items": [
+      {
+        "source": "GameAI HOT",
+        "published": "2026-12-31",
+        "url": "https://gameaihot.top/items/ot4qkmct2p8dzdp3ynb03o9qk",
+        "tag": "大模型",
+        "title": "晰见科技推出时空稀疏视觉大模型 XeeAGI-Vision",
+        "intro": "晰见科技开发出能高效处理视频的AI模型，通过筛选关键画面减少计算量，支持4K视频理解且在测试中表现优异。",
+        "detail": "时空稀疏：模型通过时间差分和空间差分技术，只保留对视频理解重要的画面片段，大幅降低计算需求，适合实时视频分析场景。"
+      },
+      {
+        "source": "36氪",
+        "published": "2026-12-31",
+        "url": "https://36kr.com/newsflashes/4136113803404803",
+        "tag": "AI商业",
+        "title": "超图软件2026年新签AI技术订单1.7亿元",
+        "intro": "超图软件最新公告显示，公司2:2026年新签含AI技术的产品订单达1.7亿元，同比增长47.5%，覆盖自然资源、住建等多个领域，包括国内外市场。",
+        "detail": ""
+      },
+      {
+        "source": "36氪",
+        "published": "2026-12-31",
+        "url": "https://36kr.com/p/4135869922961152",
+        "tag": "AI游戏",
+        "title": "OpenAI与猎豹移动用AI快速开发赛车游戏",
+        "intro": "2026年底，OpenAI和猎豹移动分别用AI工具快速开发出赛车游戏演示，显示AI在游戏开发中的潜力。",
+        "detail": ""
+      },
+      {
+        "source": "人人都是产品经理",
+        "published": "2026-12-31",
+        "url": "https://www.woshipm.com/ai/6520603.html",
+        "tag": "智能体",
+        "title": "智能体 / 2026 年底，Agent 让我们再也回不到从前了",
+        "intro": "2026年底，智能体（Agent）能力显著提升，用户从依赖AI军师转向直接让AI完成任务，导致回忆模糊且决策过程简化。",
+        "detail": "Web Access Skill等技能使智能体能深度研究信息，用户不再需要反复纠结，但可能因任务自动化而难以记住具体操作细节。"
+      },
+      {
+        "source": "IT之家",
+        "published": "2026-12-31",
+        "url": "https://www.ithome.com/1/050/668.htm",
+        "tag": "大模型",
+        "title": "华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%",
+        "intro": "华为昇腾 Atlas 650E 服务器通过深度适配 DeepInfer 算子库，实现 DeepSeek-V4.1-Flash 模型单卡解码吞吐超 5000 tokens/s，128K 上下文场景下性能显著提升。",
+        "detail": "DeepSeek-V4.1-Flash 是 DeepSeek 开发的超大规模语言模型，其 5520 亿主干参数和 1960 亿 Engram 参数在 128K 上下文场景下，单卡解码吞吐突破 5000 tokens/s，比上一版本提升 61.7%。"
+      }
+    ]
+  },
+  {
     "no": 9,
     "date": "2026-12-31",
     "items": [
